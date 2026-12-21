@@ -6,15 +6,16 @@ const clock=x=>[Math.floor(x/60),Math.floor(x%60)].map(n=>('0'+n).slice(-2)).joi
 const player=new Audio(),mine=$('mine'),jp=new Audio();
 let ix=0,rest=0,seq=0,rec=null,requesting=false;
 function busy(){return requesting||rec?.state==='recording'}
-function stopLesson(){player.pause();clearTimeout(rest);rest=0;$('play').textContent='▶ 播放'}
-function halt(){seq++;jp.pause();jp.onended=null;all('#glyphs .now').forEach(e=>e.classList.remove('now'))}
+function stopLesson(){player.pause();if(!installed)scales.highlight(-1);clearTimeout(rest);rest=0;$('play').textContent='▶ 播放'}
+function halt(){seq++;jp.pause();jp.onended=null;all('#glyphs .now, #score .now').forEach(e=>e.classList.remove('now'))}
 function quiet(){stopLesson();halt();mine.pause()}
 function show(ix2,play=false){
  if(busy())return;
  quiet();ix=ix2;let [a,b,t,n,d]=clips[ix];$('tag').textContent=t;$('title').textContent=n;$('desc').textContent=d;
- const current=trackURLs.length===1?trackURLs[0]:trackURLs[ix];if(player.getAttribute('src')!==current)player.src=current;
+ const current=installed?(trackURLs.length===1?trackURLs[0]:trackURLs[ix]):scales.sound(ix);if(player.getAttribute('src')!==current)player.src=current;
  $('stamp').textContent=clock(a)+' – '+clock(Math.round(b));$('seek').max=b-a;$('seek').value=0;$('progress').textContent='00:00';$('dur').textContent=clock(Math.round(b-a));
  all('#clips button').forEach((e,i)=>e.classList.toggle('active',i===ix));
+ if(!installed)scales.render(ix);
  if(ix<targets.length){$('base').value=ix;draw()} if(play)start(true)
 }
 function start(reset){
@@ -25,9 +26,13 @@ function start(reset){
 function end(){
  stopLesson();$('seek').value=0;$('progress').textContent='00:00';
  if($('loop').checked){$('play').textContent='停止跟唱';rest=setTimeout(()=>start(true),12000)}
+ else if(!installed && $('climb').checked && ix+1<clips.length){
+   $('play').textContent='停止连练';
+   rest=setTimeout(()=>show(ix+1,true),2000);
+ }
 }
-setInterval(()=>{if(player.paused)return;const [a,b]=clips[ix];let n=Math.max(0,player.currentTime-a);$('seek').value=n;$('progress').textContent=clock(n);if(player.currentTime>=b)end()},35);
-player.onended=end;$('loop').onchange=()=>{if(rest)stopLesson()};$('play').onclick=()=>player.paused&&!rest?start(false):stopLesson();$('again').onclick=()=>start(true);
+setInterval(()=>{if(player.paused)return;const [a,b]=clips[ix];let n=Math.max(0,player.currentTime-a);$('seek').value=n;$('progress').textContent=clock(n);if(!installed)scales.highlight(n);if(player.currentTime>=b&&!player.ended)end()},35);
+player.onended=()=>{if(player.ended)end()};$('loop').onchange=()=>{if(rest)stopLesson();if($('loop').checked)$('climb').checked=false};$('play').onclick=()=>player.paused&&!rest?start(false):stopLesson();$('again').onclick=()=>start(true);
 $('rate').onchange=()=>player.playbackRate=+$('rate').value;
 $('seek').oninput=()=>{if(rest)stopLesson();player.currentTime=clips[ix][0]+Number($('seek').value);$('progress').textContent=clock(+$('seek').value)};
 
@@ -154,7 +159,6 @@ $('export').onclick=()=>{let s=logs.map((d,i)=>'## 第 '+(1+i)+' 天 · '+plan[i
 
 // Never load local HTML as a document. Only read the three data fields of the old export.
 const message = $('packState');
-const demo = [[0,6.3,'合成音阶','一口气，走完九个音','先听音阶，再用「呼」轻轻跟一遍。高处保留起音的感觉，回落时听声音是否连贯。']];
 let installed=null, trackURLs=[], db=null;
 function displayClips(){
   $('clips').replaceChildren();
@@ -171,18 +175,22 @@ function applyPack(pack){
   quiet(); version++;curves.length=0;
   trackURLs.forEach(url=>URL.revokeObjectURL(url));
   installed=pack;
-  trackURLs=pack?pack.audio.map(b=>URL.createObjectURL(b)):['./scale.wav'];
-  clips=pack?pack.clips:demo;
+  trackURLs=pack?pack.audio.map(b=>URL.createObjectURL(b)):[];
+  for(const id of ['runs','scalePanel','climbLabel']) $(id).hidden=!!pack;
+  document.querySelector('.wave').hidden=!pack;
+  $('toScale').hidden=!pack;
+  $('base').value='0';
+  clips=pack?pack.clips:scales.groups;
   targets=pack?pack.targets:[];
   $('base').hidden=targets.length<2;
   $('refline').textContent=targets.length?'● 老师':pack?'':'● 音阶';
-  if(!targets.length&&!pack)curves[0]=[0,2,4,5,7,5,4,2,0].flatMap(x=>Array(12).fill(x-4));
+  if(!targets.length&&!pack)curves[0]=scales.steps.flatMap(x=>Array(12).fill(x-4));
   $('clearPack').hidden=!pack;
   $('pick').textContent=pack?'新增课堂':'导入课堂';
   $('packHelp').hidden=!!pack;
   $('listCard').hidden=!pack;
   $('ref').textContent=pack?'听选中片段':'听音阶';
-  displayClips();show(0);draw();
+  displayClips();show(pack?0:scales.initial);draw();
   if(currentURL)fetch(currentURL).then(r=>r.blob()).then(compare).catch(()=>{})
 }
 function extract(text, prefix, suffix){
@@ -263,9 +271,10 @@ let catalog=[],selected='';
 function refreshCatalog(){
   const select=$('classes');
   select.replaceChildren();
-  if(!selected)select.add(new Option('当前未保存',''));
+  select.add(new Option('钢琴找音 · A2 – D4',''));
+  if(!selected && installed)select.add(new Option('当前未保存','temporary'));
   for(const item of catalog)select.add(new Option(item.title,item.key));
-  select.value=selected;
+  select.value=(!selected && installed)?'temporary':selected;
   select.hidden=!catalog.length;
 }
 async function saveLesson(pack,title){
@@ -285,12 +294,22 @@ async function openLesson(key){
   message.textContent=pack?'本机已保存 '+clips.length+' 段。':'课堂副本已清除。'
 }
 function lockPack(flag){
-  $('classes').disabled=$('pick').disabled=$('pack').disabled=$('clearPack').disabled=$('rec').disabled=flag
+  $('toScale').disabled=$('classes').disabled=$('pick').disabled=$('pack').disabled=$('clearPack').disabled=$('rec').disabled=flag
 }
+$('toScale').onclick=()=>{
+  if(busy())return;
+  $('classes').value='';
+  $('classes').dispatchEvent(new Event('change'));
+};
 $('classes').onchange=async e=>{
   if(busy()){refreshCatalog();return}
   lockPack(true);
-  try{await openLesson(e.target.value)}
+  try{
+    if(!e.target.value){
+      selected='';applyPack(null);refreshCatalog();message.textContent='';
+      if(db)await access(s=>s.put({items:catalog,selected:''},'catalog'));
+    }else await openLesson(e.target.value)
+  }
   catch{refreshCatalog();message.textContent='读取失败，请重试或重新导入原件。'}
   finally{lockPack(false)}
 };
@@ -356,5 +375,5 @@ async function pronunciation(j){
   }
   return (await loaded.get(part))[j]
 }
-setDay(0);change(0);applyPack(null);restore();
+scales.setup();setDay(0);change(0);applyPack(null);restore();
 $('jump').onclick=()=>{$('rec').scrollIntoView({block:'center',behavior:'smooth'})};
