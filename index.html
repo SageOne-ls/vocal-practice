@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#143f37"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob: data:; connect-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="./icon.svg"><title>声乐练习室 · 跟唱与粤语点读</title>
+<link rel="icon" href="./icon.svg"><title>声乐练习室 · 练声、听辨与自评</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#213e37;font:16px/1.65 -apple-system,"PingFang SC",sans-serif}main{max-width:1110px;margin:auto;padding:28px 22px}header,.row,nav,.foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header,.split{justify-content:space-between}h1,h2,h3,p{margin:0 0 12px}h1,h2{font-family:"Songti SC",serif;font-weight:650;line-height:1.3}h1{font-size:38px;margin-top:8px}h2{font-size:27px}h3{font-size:18px}small,.hint,footer{font-size:14px;color:#586f68}.label{letter-spacing:.14em;font-size:12px;font-weight:700;color:#94633f}a{color:#106754;text-underline-offset:4px}button,select,.btn,textarea{font:inherit;color:inherit;border:1px solid #dadfd7;background:white;border-radius:12px;padding:9px 14px;cursor:pointer}button:hover,.btn:hover{border-color:#457966;background:#eef4ee}.active,.go,.active:hover,.go:hover{background:#15594c;color:white;border-color:#15594c}nav{gap:4px;margin:16px 0 20px;border-bottom:1px solid #cdd8ce;padding-bottom:12px}nav button{background:none;border:none;font-weight:600}article,aside{min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(285px,1fr);gap:20px;align-items:start}.card,.hero{background:#fffefa;padding:22px;border:1px solid #e3e5dc;border-radius:21px;margin-bottom:16px}.hero{color:#fff6e3;background:#143f37;border:0;padding:28px}.hero p{color:#dbe8df;min-height:52px}.hero .label,.hero small{color:#f0cb98}.hero h2{margin-top:13px}.hero button,.hero select{background:#244e47;border-color:#527168;padding:8px 13px}.hero .play{background:#ffd098;color:#18332c;font-weight:bold;min-width:102px}.hero input[type=range]{display:block;width:100%;margin:16px 0 6px;accent-color:#ffce99}.hero .row{margin-top:12px}.hero label{font-size:14px}input[type=checkbox]{accent-color:#246a54;width:18px;height:18px;vertical-align:middle}#clips button{display:grid;grid-template-columns:60px 1fr auto;gap:6px;width:100%;text-align:left;align-items:center;padding:12px 10px;background:none;border:none;border-radius:10px}#clips button.active{color:#114f42;background:#e2efe5;font-weight:bold}#clips button:hover{background:#f0f1ed}time{font-variant-numeric:tabular-nums}textarea{display:block;width:100%;cursor:text;min-height:90px;resize:vertical;margin:12px 0;padding:10px}#glyphs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#glyphs div{width:86px;background:#f6f6ed;border-radius:14px;text-align:center;overflow:hidden}#glyphs button{font:26px "Songti SC",serif;padding:9px 0 4px;background:transparent;border-color:transparent;width:100%}#glyphs select,#glyphs span{display:block;border:none;margin:auto;background:none;color:#266250;font:15px/1.7 monospace;padding:5px 0;max-width:100%}#glyphs div.now{background:#ffd299}#glyphs div.missing{background:#ffe0dc}#glyphs .blank{width:100%;height:0}audio,canvas{width:100%;display:block;margin:12px 0}canvas{background:#f8f7ed;border-radius:12px}hr{border:0;border-top:1px solid #e4e6dc;margin:16px 0}aside{position:sticky;top:12px}.warm{background:#f6e6cd;border:none}.entry{display:block;margin-bottom:10px}#days button{padding:6px 12px}.foot,footer{margin-top:14px}footer{padding-bottom:18px}.stop{background:#ae3f32;color:white}button:disabled{opacity:.6}#msg,#status{color:#95462a;font-size:14px}details summary{cursor:pointer}#refline{color:#127360}#myline{color:#ae5c1e}[hidden]{display:none!important}
 @media(max-width:810px){main{padding:16px 12px}.layout{display:flex;flex-direction:column}.layout>*{width:100%}aside{position:static}.hero,.card{padding:16px}nav button{padding:9px 10px}h1{font-size:32px}h2{font-size:24px}#clips button{grid-template-columns:52px 1fr;font-size:15px}#clips small{display:none}#clips{max-height:236px;overflow-y:auto}header .hint{display:none}#glyphs div{width:74px}.row{gap:6px}}
 #import{padding:16px 20px}#packState{margin:3px 0}#pick{font-weight:600}#jump{display:none}.wave{height:54px;display:flex;align-items:center;gap:5px;justify-content:space-around;margin:16px 0 0}.wave i{width:100%;max-width:5px;border-radius:5px;background:#e9ca97;opacity:.78}.label{letter-spacing:.09em}#listCard button{overflow-wrap:anywhere}.hero .row{margin-top:0}.hero #seek{margin:8px 0}#pick:disabled{opacity:.55}
 @media(max-width:810px){#jump{display:block;font-size:14px}h1{font-size:27px;margin-bottom:4px}header{gap:3px}#import{padding:14px}#packHelp{margin-bottom:0}.hero h2{font-size:22px;margin-top:8px}.hero p{font-size:15px;min-height:0;margin-bottom:0}.hero .play{min-width:84px}nav{justify-content:space-around;gap:1px;margin:10px 0 14px}nav button{font-size:15px;padding:9px 7px}.hero button,.hero select{font-size:15px;padding:9px 11px}.hero label{margin-top:7px;width:100%}.hero .row:last-child{margin-top:6px}.wave{height:32px;gap:3px}#clips{max-height:260px}#glyphs div{width:calc(25% - 6px)}#glyphs select{font-size:14px}.layout{gap:0}select{min-height:36px}#days{gap:4px}#days button{padding:8px;flex:1}}
-</style>
+</style><link rel="stylesheet" href="learn.css">
 <main>
 <header><div><div class="label">VOICE　/　DAILY PRACTICE</div><h1>声乐练习室</h1></div><button id="jump">去录音 ↓</button><div class="hint">让「呼」连起来，把粤语念清楚。<br>听一遍，跟一遍，再录一遍。</div></header>
-<nav><button class="active">跟练回听</button><button>粤语逐字练</button><button>七天记录</button></nav>
+<nav><button class="active">跟练回听</button><button>粤语逐字练</button><button>七天记录</button><button>自主练习</button></nav>
 <div class="layout"><article>
 <section>
 <div id="import" class="card"><div class="row split"><b>我的课堂</b><div class="row"><button id="clearPack" hidden>清除</button><button class="go" id="pick">导入课堂</button><input type="file" multiple id="pack" hidden></div></div>
 <p id="packHelp" class="hint">选择手机里的「打开练习室.html」，或多选 WAV、M4A、MP3。只存在本机浏览器，清理网站数据会移除副本。</p>
-<div role="status" id="packState" class="hint"></div></div>
+<select id="classes" aria-label="切换本机课堂" hidden></select><div role="status" id="packState" class="hint"></div></div>
 <div class="hero"><div class="row split"><span class="label" id="tag"></span><time id="stamp"></time></div>
 <h2 id="title"></h2><p id="desc"></p><div class="wave" aria-hidden="true"><i style="height:15%"></i><i style="height:31%"></i><i style="height:27%"></i><i style="height:31%"></i><i style="height:43%"></i><i style="height:17%"></i><i style="height:52%"></i><i style="height:36%"></i><i style="height:46%"></i><i style="height:59%"></i><i style="height:22%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:60%"></i><i style="height:71%"></i><i style="height:29%"></i><i style="height:84%"></i><i style="height:41%"></i><i style="height:72%"></i><i style="height:77%"></i><i style="height:37%"></i><i style="height:92%"></i><i style="height:38%"></i><i style="height:80%"></i><i style="height:77%"></i><i style="height:44%"></i><i style="height:94%"></i><i style="height:32%"></i><i style="height:83%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:90%"></i><i style="height:26%"></i><i style="height:80%"></i><i style="height:63%"></i><i style="height:49%"></i><i style="height:79%"></i><i style="height:19%"></i><i style="height:71%"></i><i style="height:51%"></i><i style="height:45%"></i><i style="height:64%"></i><i style="height:15%"></i><i style="height:57%"></i><i style="height:37%"></i><i style="height:37%"></i><i style="height:45%"></i><i style="height:17%"></i><i style="height:38%"></i><i style="height:25%"></i></div>
 <input type="range" aria-label="片段进度" id="seek" min="0" step=".01" value="0">
@@ -25,7 +25,7 @@
 <div class="card" id="listCard"><h3>选一段听　<small>点选即播放</small></h3><div id="clips"></div></div>
 </section>
 <section hidden>
-<div class="card"><div class="row" id="songs"><button>月半小夜曲</button><button>愛是永恆</button></div><hr>
+<div class="card"><p><a href="#oeng">本周重点 · 听辨 oeng 和 ong →</a></p><div class="row" id="songs"><button>月半小夜曲</button><button>愛是永恆</button></div><hr>
 <div class="row split"><b id="singer"></b><a target="_blank" rel="noopener noreferrer" id="source">查看歌词 ↗</a></div>
 <p id="tip" class="hint"></p>
 <textarea id="line" rows="3" aria-label="要练习的粤语文本" placeholder="贴入要练的粤语歌词，建议一次一两句"></textarea>
@@ -35,11 +35,98 @@
 <details open><summary>念词与唱词怎么分开练</summary><p>① 先听单音，自己按语义连成短句，录一遍清读。② 对照原唱，听长音拖在哪个元音上，最后怎么收尾。③ 慢唱一次，听字头和字尾有没有丢。</p><p class="hint">粤拼的数字表示声调。唱歌时音高跟随旋律，不把数字唱成简谱。单字录音没有连读、语气和歌词节拍。</p></details></div>
 </section>
 <section hidden>
-<div class="card"><h2>七天，一次听清一个变化</h2><p class="hint">建议每天约 12 分钟，累了可以缩短。每天先回听 1 分钟，练「呼」3 分钟，两首歌各 3 分钟，最后 2 分钟回听和记录。</p>
+<div class="card"><h2>七天，一次听清一个变化</h2><p class="hint">气息练习、强气息每天各 15 分钟，分组练，按需要休息。轻吹以舒适平稳为先，逐步延长。<a href="#breath">打开计时</a> · <a href="#oeng">练粤语 oeng</a>。本页保留第一周打卡，长期记录请用<a href="#journal">学习档案</a>。</p>
 <div id="days" class="row"></div><hr><h3 id="task"></h3><p id="todo"></p><div id="checks"></div>
 <textarea id="note" rows="4" aria-label="今天的体感和问题" placeholder="哪一次最舒服？在哪个字、哪个时间点变紧？下节课想问什么？"></textarea>
 <div class="row"><button class="go" id="export">导出本周笔记</button><small id="saved"></small></div><p class="hint">仅尝试保存在当前浏览器。换设备、移动文件或清理缓存前请导出。导出不包含音频。</p></div>
 </section>
+<section id="studio" hidden>
+<div class="hero path">
+  <div class="label">自主练声　/　从跟唱到自评</div>
+  <h2>先听自己，再听老师</h2>
+  <p>录同一句，先写下听到的差别。上课时请老师核对，隔天再试一次，看看能不能独立重现。</p>
+  <div class="choices" id="unitsNav">
+    <button data-unit="breath">气息</button><button data-unit="oeng">oeng</button><button data-unit="body">发声原理</button><button data-unit="journal">学习档案</button>
+  </div>
+</div>
+<div id="breath" class="unit card">
+  <div class="row split"><div class="label" id="sessionDate"></div><small>个人笔记 · 每日安排</small></div>
+  <h2>两段练习，分开计时</h2>
+  <p>两段各 15 分钟，可分组休息。只计练习时间，换组可以暂停。「强气息」沿用课堂叫法，按老师示范的力度做，避免憋气或猛推。具体动作留给老师核对。</p>
+  <div id="timers"></div>
+  <div id="timerMessage" class="hint" role="status"></div>
+  <hr>
+  <div class="row split"><h3>轻吹 · 单次计时</h3><strong id="lightTime">0.0 秒</strong></div>
+  <p>在气流均匀、身体舒服的前提下，尽量吹得久一些。气流开始乱或需要硬撑时就停。轻吹可在第一段中单独计时。</p>
+  <div class="row"><button id="light" class="go">开始轻吹</button><button id="cancelLight" hidden>放弃本次</button></div>
+  <div id="reviewLight" hidden><p>刚才这一口气怎样？</p><div class="row"><button id="stable">平稳、舒服</button><button id="unsteady">有波动</button></div></div>
+  <div id="lightHistory" class="hint"></div>
+  <p class="notice">时间由你手动记录。头晕、疼痛、发紧或嘶哑时停下休息，持续或反复不适请咨询耳鼻喉科或嗓音门诊。<a href="https://www.nidcd.nih.gov/health/taking-care-your-voice" target="_blank" rel="noreferrer">嗓音保健指南 ↗</a></p>
+  <button class="goto" data-open="journal">记录今天的体感 →</button>
+</div>
+<div id="oeng" class="unit card" hidden>
+  <div class="label">粤语听读　/　第一课</div><h2>听清 oeng 里的圆唇音</h2>
+  <p><b>oeng [œːŋ] = oe + ng</b>。先试着发接近粤拼 e 的音，舌位尽量保持，双唇轻轻收圆，听真人示范调整。结尾让舌后部接近并碰到软腭，气流从鼻腔通过，收在 [ŋ]。别在后面多带一个「格」。</p>
+  <p class="hint">先点左边，再点右边。每一对的声母和声调相同，注意中间元音的变化。左右都以 ng 收尾。</p>
+  <div class="pairs" id="pairDemo"></div>
+  <div class="quiz">
+    <h3>闭眼听一次，再选韵母</h3>
+    <div class="row"><button id="quizPlay" class="go">随机出题</button><button id="quizAgain" disabled>再听一次</button></div>
+    <div class="row"><button data-answer="oeng" disabled>oeng</button><button data-answer="ong" disabled>ong</button></div>
+    <div id="feedback" role="status"></div><small id="quizScore"></small>
+  </div>
+  <p id="soundError" role="status"></p>
+  <h3>带回正在学的两首歌</h3>
+  <div id="songWords"></div>
+  <p>先关掉歌词，在原唱中找出目标字。再核对歌词，清读整句，最后按旋律唱。长音留在元音上，临近收尾再转 ng。数字标记说话声调。听辨成绩只反映听音选择，发音请另录一遍复核。</p>
+  <p class="hint"><a href="https://jyutping.org/en/learn/" target="_blank" rel="noreferrer">圆唇元音示范</a> · <a href="https://jyutping.org/en/jyutping/" target="_blank" rel="noreferrer">粤拼与国际音标</a> · <a href="https://humanum.arts.cuhk.edu.hk/Lexis/lexi-can/pho-rel.php?s2=oeng" target="_blank" rel="noreferrer">香港中文大学 oeng 字表</a></p>
+  <details><summary>下一阶段 · 用英文歌练听读</summary>
+    <p>每次选一个短句。先听写，圈出没听清的词，再看文本标出重读和词间连读。按说话节奏读一遍，再唱一遍，最后换一段自然对话听同样的词。</p>
+    <p>例如先分开读 pick、it、up，再连读 pick it up，听 k 和 t 怎样接到下一个元音。唱时音符可能拉长弱读音节，所以要另外检查自然语流。</p>
+    <a target="_blank" rel="noreferrer" href="https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/connected-speech-part-1">英国文化教育协会 · 连贯语流 ↗</a>
+  </details>
+  <button class="goto" data-open="journal">记下没听清的字 →</button>
+</div>
+<div id="body" class="unit card" hidden>
+  <div class="label">发声原理　/　高位置</div><h2>老师说要“高”，高在哪里？</h2>
+  <p>把“高位置”先当成一个要和老师对齐的听感提示。音高、明亮度和面部振动感可以分别变化。先问清这一次希望改善的是哪一项。</p>
+  <div class="diagram"><span>发声功能示意 · 点选了解</span>
+    <button data-part="2">口、咽与鼻腔　·　塑造音色</button><b>↑ 声波</b>
+    <button data-part="1">喉与声带　·　振动发声</button><b>↑ 呼出气流</b>
+    <button data-part="0">肺与胸廓　·　提供气流</button>
+  </div>
+  <div id="partInfo" aria-live="polite"></div>
+  <h3>小实验 · 同一个音，两种感觉</h3>
+  <ol><li>选择接近说话、容易唱的音高。先轻轻哼 m，再过渡到一个舒服的「呜」。保持音量相近，录一遍。</li>
+  <li>另录一次，试着保留过渡时的轻松感。停下听两遍，在换元音的瞬间，音量有没有冲出来？音高有没有偏移？</li>
+  <li>先写听感，再写体感。把两遍交给老师，请他指出哪一秒更接近他讲的“高位置”。如果两遍都很费力，停下等老师带练。</li></ol>
+  <p class="notice">这是听辨实验。面部有没有麻感不能单独证明对错。不要用手压喉头或刻意顶高喉位。录音和音高图不能判断具体肌肉如何收缩，也无法测出声带闭合程度。</p>
+  <h3>院校评审标准怎么用在家练</h3>
+  <p>下面的自查问题改编自<a href="https://www.uvm.edu/d10-files/documents/2026-10/Rubric-Voice.pdf" target="_blank" rel="noreferrer">佛蒙特大学声乐评审表</a>的四个维度，适合每次只听其中一项。院校评分服务于各自的课程和考试。</p>
+  <dl><dt>音色</dt><dd>同一元音上行时有没有突然变尖、变虚？</dd><dt>音准</dt><dd>跟同一参考音，起点和返回的音对得上吗？练习室的相对曲线会消除整体移调，音准还要听原音。</dd><dt>咬字</dt><dd>不看歌词还能认出那个字吗？元音与尾音分别在哪一拍？</dd><dt>表达</dt><dd>同一句第二次唱，听者能听出你想表达的变化吗？</dd></dl>
+  <h3>按问题查教程</h3>
+  <ul class="resources">
+    <li><a href="https://online.berklee.edu/takenote/singing-lessons-to-develop-your-sound-and-style/" target="_blank" rel="noreferrer">伯克利音乐学院线上课 · 呼吸与演唱示范 ↗</a><br>先看 Anatomy of Breathing，观察吸气时胸廓的变化。</li>
+    <li><a href="https://wp.stolaf.edu/musician-health/warming-up-the-voice/" target="_blank" rel="noreferrer">圣奥拉夫学院 · 热身与放松 ↗</a><br>先读轻哼、唇颤音部分。只试已经学过且做起来轻松的动作。</li>
+    <li>明尼苏达大学嗓音门诊 · <a target="_blank" rel="noreferrer" href="https://med.umn.edu/ent/patient-care/lions-voice-clinic/about-the-voice/how-it-works/anatomy">喉部解剖图</a> / <a target="_blank" rel="noreferrer" href="https://med.umn.edu/ent/patient-care/lions-voice-clinic/about-the-voice/how-it-works/physiology">声带振动</a> / <a target="_blank" rel="noreferrer" href="https://med.umn.edu/ent/patient-care/lions-voice-clinic/about-the-voice/how-it-works/acoustics">声学</a><br>对照图 4 找环甲肌，再看生理页同音高不同音色的解释。</li>
+    <li><a href="https://www.nidcd.nih.gov/health/taking-care-your-voice" target="_blank" rel="noreferrer">美国 NIDCD · 发声器官与嗓音保健 ↗</a></li>
+  </ul>
+  <button class="goto" data-open="journal">记录 A、B 两遍的区别 →</button>
+</div>
+<div id="journal" class="unit card" hidden>
+  <div class="label">长期档案　/　每个练习日一页</div><h2>我的判断和老师的一样吗？</h2>
+  <p>按录音日期保存。先独立写下判断，下次上课再回到这一天补充反馈。每周用同一句话、相近的录音距离试一次。</p>
+  <div class="row"><input id="entryDate" type="date" aria-label="练习日期"><button id="today">今天</button></div>
+  <p class="notice" id="dayStats"></p>
+  <div id="entryFields"></div>
+  <div class="row"><button id="journalExport" class="go">导出全部 Markdown</button><span id="journalState" class="hint" role="status"></span></div>
+  <p class="hint">随输入保存在本机浏览器。导出可放入 Obsidian，不包含录音。换设备或清除网站数据前，请另存录音和笔记。</p>
+  <h3>往期记录</h3><div id="recent"></div>
+  <p class="hint">给其他学习者分享时，优先分享练习步骤、适用条件和复现结果。请先去除个人信息，保留课堂原声在自己手里。</p>
+</div>
+<small id="storeError" role="status"></small>
+</section>
+
 </article>
 <aside><div class="card"><div class="label">LISTEN　/　COMPARE</div><h3>录一遍，换着听</h3><p class="hint">先听示范再录。找安静的地方，保持手机距离不变。每次只录一遍「呼」或一句歌词。</p>
 <div class="row"><button id="rec" class="go">● 开始录音</button><label class="btn" for="file">导入录音</label><input id="file" type="file" accept="audio/*,.m4a,.wav,.mp3" hidden></div>
@@ -52,4 +139,4 @@
 <footer>课堂文件和个人录音在当前设备处理。粤语单音按需加载，练习记录请定期导出。<br>
 字表取自<a href="https://github.com/lshk-org/jyutping-table" target="_blank" rel="noreferrer">香港语言学学会《电脑用汉字粤语拼音表》</a>，仅提取字音并去重。5,358 个香港男声单音来自<a target="_blank" rel="noreferrer" href="https://github.com/jyutnet/jyutnet-cantonese-syllables">粵音資料集叢</a>，保留原音并建立索引。两项资料均按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> 使用。<a target="_blank" rel="noreferrer" href="https://lshk.org/jyutping-scheme/">粤拼方案 ↗</a></footer>
 </main>
-<script src="dictionary.js"></script><script src="app.js"></script></html>
+<script src="dictionary.js"></script><script src="app.js?v=2"></script><script src="learn.js"></script></html>

@@ -175,10 +175,10 @@ function applyPack(pack){
   clips=pack?pack.clips:demo;
   targets=pack?pack.targets:[];
   $('base').hidden=targets.length<2;
-  $('refline').textContent=targets.length?'● 老师':'● 音阶';
-  if(!targets.length)curves[0]=[0,2,4,5,7,5,4,2,0].flatMap(x=>Array(12).fill(x-4));
+  $('refline').textContent=targets.length?'● 老师':pack?'':'● 音阶';
+  if(!targets.length&&!pack)curves[0]=[0,2,4,5,7,5,4,2,0].flatMap(x=>Array(12).fill(x-4));
   $('clearPack').hidden=!pack;
-  $('pick').textContent=pack?'更换课堂':'导入课堂';
+  $('pick').textContent=pack?'新增课堂':'导入课堂';
   $('packHelp').hidden=!!pack;
   $('listCard').hidden=!pack;
   $('ref').textContent=pack?'听选中片段':'听音阶';
@@ -257,41 +257,96 @@ function access(op){
     tx.oncomplete=()=>resolve(req.result);tx.onabort=()=>reject(Error())
   })
 }
-function lockPack(flag){
-  $('pick').disabled=$('pack').disabled=$('clearPack').disabled=$('rec').disabled=flag
+// Store a small index alongside the original "current" entry. Keep legacy recordings
+// in place. Each catalog change commits the audio and its index together.
+let catalog=[],selected='';
+function refreshCatalog(){
+  const select=$('classes');
+  select.replaceChildren();
+  if(!selected)select.add(new Option('当前未保存',''));
+  for(const item of catalog)select.add(new Option(item.title,item.key));
+  select.value=selected;
+  select.hidden=!catalog.length;
 }
+async function saveLesson(pack,title){
+  const key='lesson-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+  const items=[{key,title},...catalog];
+  await access(s=>{
+    s.add(pack,key);
+    return s.put({items,selected:key},'catalog')
+  });
+  catalog=items;selected=key
+}
+async function openLesson(key){
+  const pack=key?await access(s=>s.get(key)):null;
+  if(key&&!pack)throw Error();
+  await access(s=>s.put({items:catalog,selected:key},'catalog'));
+  selected=key;applyPack(pack);refreshCatalog();
+  message.textContent=pack?'本机已保存 '+clips.length+' 段。':'课堂副本已清除。'
+}
+function lockPack(flag){
+  $('classes').disabled=$('pick').disabled=$('pack').disabled=$('clearPack').disabled=$('rec').disabled=flag
+}
+$('classes').onchange=async e=>{
+  if(busy()){refreshCatalog();return}
+  lockPack(true);
+  try{await openLesson(e.target.value)}
+  catch{refreshCatalog();message.textContent='读取失败，请重试或重新导入原件。'}
+  finally{lockPack(false)}
+};
 $('pick').onclick=()=>$('pack').click();
 $('pack').onchange=async e=>{
   const files=[...e.target.files];e.target.value='';
   if(!files.length||busy())return;
-  quiet();lockPack(true);message.textContent='正在手机上读取文件…';
+  quiet();lockPack(true);message.textContent='正在本机读取…';
   try{
     const pack=await readPack(files);
-    applyPack(pack);
-    message.textContent='已导入 '+clips.length+' 段，仅本页可用。';
+    const title=new Date().toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · '+files[0].name;
+    selected='';applyPack(pack);
+    message.textContent='已导入 '+clips.length+' 段。浏览器未保存，请保留原文件。';
     if(db)try{
-      await access(s=>s.put(pack,'current'));
+      await saveLesson(pack,title);
       message.textContent='已保存 '+clips.length+' 段到本机浏览器。'
     }catch{}
-  }catch{message.textContent='读取失败。请选原版「打开练习室.html」，或多选文件夹里的 01–06 WAV。总大小需小于 75 MB。'}
+    refreshCatalog()
+  }catch{message.textContent='请选择旧版课堂 HTML 或本机音频。每次最多 12 个文件，总大小不超过 75 MB。'}
   finally{lockPack(false)}
 };
 $('clearPack').onclick=async()=>{
-  if(busy()||!confirm('清除本浏览器里的课堂副本？原文件会保留。'))return;
+  if(busy()||!confirm('清除当前这一堂的本机副本？其他课堂和原文件会保留。'))return;
+  lockPack(true);
   try{
-    if(db)await access(s=>s.delete('current'));
-    applyPack(null);message.textContent='课堂副本已清除。'
-  }catch{message.textContent='清除失败，请在浏览器中清理该网站的存储。'}
+    if(db&&selected){
+      const items=catalog.filter(x=>x.key!==selected);
+      await access(s=>{
+        s.delete(selected);
+        return s.put({items,selected:items[0]?.key||''},'catalog')
+      });
+      catalog=items
+    }
+    if(catalog.length)await openLesson(catalog[0].key);
+    else{selected='';applyPack(null);refreshCatalog();message.textContent='课堂副本已清除。'}
+  }catch{message.textContent='本机存储不可用，请刷新查看。'}
+  finally{lockPack(false)}
 };
 async function restore(){
   lockPack(true);
   try{
     db=await database();
-    const pack=await access(s=>s.get('current'));
-    if(pack){applyPack(pack);message.textContent='本机已保存 '+clips.length+' 段。'}
-  }catch{message.textContent='当前浏览器无法持久保存，导入后请保持页面打开。'}
+    const index=await access(s=>s.get('catalog'));
+    if(index){
+      catalog=index.items;
+      if(index.selected)await openLesson(index.selected)
+    }else if(await access(s=>s.count('current'))){
+      catalog=[{key:'current',title:'首次导入的课堂'}];
+      await openLesson('current')
+    }
+    refreshCatalog()
+  }catch{message.textContent='当前浏览器无法读取课堂存储，请保留原文件。'}
   finally{lockPack(false)}
 }
+
+
 const loaded=new Map();
 async function pronunciation(j){
   let part=sounds[j];
