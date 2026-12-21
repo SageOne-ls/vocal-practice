@@ -2,6 +2,8 @@
 
 手机浏览器中的音阶跟唱、录音对照、粤语单字听辨和七天练习记录。使用 HTTPS 打开后可申请麦克风权限。也可导入录音。
 
+**[打开手机练习室](https://sageone-ls.github.io/vocal-practice/)** · [练「呼」时的舌位与头位](https://sageone-ls.github.io/vocal-practice/#body)
+
 ## 自主练习
 
 [进入网页](https://sageone-ls.github.io/vocal-practice/#breath) · [学习路线与录音复盘模板](学习路线.md) · [oeng 真人听辨](https://sageone-ls.github.io/vocal-practice/#oeng) · [发声原理和院校资料](https://sageone-ls.github.io/vocal-practice/#body) · [学习档案](https://sageone-ls.github.io/vocal-practice/#journal)
